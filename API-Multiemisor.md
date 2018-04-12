@@ -25,7 +25,7 @@ Para crear el CFDI debemos contar con los CSD cargados
 Creacion de CFDI 3.3 
 
 ```cs
-var cfdi = new Cfdi
+var cfdi = new CfdiMulti
 {
 	Folio = "100",
     Serie = "R",
