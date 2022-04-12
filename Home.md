@@ -61,4 +61,4 @@
 
 >[Ejemplo]()
 
-[Puedes encontrar la documentación completa aqui:]()
+[Puedes encontrar la documentación completa aquí:]()
