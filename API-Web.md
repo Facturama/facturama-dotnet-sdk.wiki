@@ -1,5 +1,18 @@
+# Operaciones Generales del CFDI
+
+## Clientes
+```cs
+```
+
+
+## Productos
+## Lugar de Expedición
+
 ## CFDI 3.3
-Creacion de CFDI 3.3
+### Tipo Ingreso
+
+## CFDI 3.3
+
 ```cs
 var cfdi = new Cfdi
 {
@@ -46,26 +59,15 @@ var cfdi = new Cfdi
 };
 var cfdiCreated = facturama.Cfdis.Create(cfdi);
 ```
-Cancelación
-```.cs
-facturama.Cfdis.Remove(cfdiCreated.Id);
-```
-Descarga en el formato deseado xml, html ó pdf
-```.cs
-facturama.Cfdis.SavePdf($"factura.pdf", cfdiCreated.Id);
-facturama.Cfdis.SaveXml($"factura.xml", cfdiCreated.Id);
-```
-Consulta tus facturas en cualquier momento mediante una palabra clave ó algun atributo en específico
-```.cs
-facturama.Cfdis.List("Expresion en Software");
-facturama.Cfdis.List(rfc: "ESO1202108R2");
-```
-Envia tu CFDI por Email
-```.cs
-facturama.Cfdis.SendByMail(cfdiCreated.Id, "diego@facturama.com.mx")
-```
 
-## CFDI 4.0 - Tipo Ingreso
+### Tipo Egreso
+### Tipo Traslado
+### Tipo Recepción de pagos
+### Tipo Nómina
+### Tipo Retenciones e Información de pagos
+
+## CFDI 4.0
+### Tipo Ingreso
 
 ```cs
 var cfdi = new Cfdi
@@ -115,3 +117,34 @@ var cfdi = new Cfdi
     }
 };
 var cfdiCreated = facturama.Cfdis.Create3(cfdi);
+
+
+
+## Cancelar CFDI
+
+```.cs
+facturama.Cfdis.Remove(cfdiCreated.Id);
+```
+
+## Cancelar retenciones
+## Descargar Factura
+
+Descarga en el formato deseado xml, html ó pdf
+```.cs
+facturama.Cfdis.SavePdf($"factura.pdf", cfdiCreated.Id);
+facturama.Cfdis.SaveXml($"factura.xml", cfdiCreated.Id);
+```
+
+## Obtener CFDI con keywork
+
+Consulta tus facturas en cualquier momento mediante una palabra clave ó algun atributo en específico
+```.cs
+facturama.Cfdis.List("Expresion en Software");
+facturama.Cfdis.List(rfc: "ESO1202108R2");
+```
+
+## Enviar CFDI por Email
+Envia tu CFDI por Email
+```.cs
+facturama.Cfdis.SendByMail(cfdiCreated.Id, "diego@facturama.com.mx")
+```
