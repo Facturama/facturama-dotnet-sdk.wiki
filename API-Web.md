@@ -99,7 +99,7 @@ var cfdi = new Cfdi
             UnitPrice = 50.00m,
             Quantity = 2.00m,
             Subtotal = 100.00m,
-            ObjetoImp="02", 
+            TaxObject="02", 
             Taxes = new List<Tax>
             {
                 new Tax
@@ -117,7 +117,7 @@ var cfdi = new Cfdi
     }
 };
 var cfdiCreated = facturama.Cfdis.Create3(cfdi);
-
+```
 
 
 ## Cancelar CFDI
