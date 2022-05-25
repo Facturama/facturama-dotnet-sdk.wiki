@@ -2,10 +2,76 @@
 
 ## Clientes
 ```cs
+ var cliente = facturama.Clients.Create(new Client
+                {
+                    Id = "",
+                    Email = "ejemplo@ejemplo.com.mx",
+                    EmailOp1 = "ejemplo2@ejemplo.com.mx",
+                    EmailOp2 = "ejemplo3@ejemplo.com.mx",
+                    Rfc = "CACX7605101P8",
+                    Name = "XOCHILT CASAS CHAVEZ",
+                    TaxResidence = "10740",
+                    NumRegIdTrib = null,
+                    // FiscalRegime="605",
+                    CfdiUse = "P01",
+                    Address = new Address
+                    {
+                        Street = "Calle de pruebas",
+                        ExteriorNumber = "123",
+                        InteriorNumber = "B",
+                        Neighborhood = "Santa Teresa",
+                        ZipCode = "10740",
+                        Locality = "Ciudad de México",
+                        Municipality = "La Magdalena Contreras",
+                        State = "Distrito Federal",
+                        Country = "Mex",
+                    }
+
+                });
 ```
 
 
 ## Productos
+
+```cs
+Product product = new Product()
+                {
+                    Unit = "Servicio",
+                    UnitCode = "E48",
+                    IdentificationNumber = "WEB003",
+                    Name = "Sitio Web CMS",
+                    Description = "Desarrollo de Sitio informativo, de una paginas",
+                    //Category="",
+                    Price = 6500.0000M,
+                    CodeProdServ = "43232408",
+                    // NameCodeProdServ= "Software de desarrollo de plataformas web",
+                    CuentaPredial = "123456",
+                    Taxes = new[]
+                   {
+                       new Tax
+                       {
+                           Name="IVA",
+                           Rate=0.16m,
+                           IsRetention=false,
+                       },
+                       new Tax
+                       {
+                           Name="ISR",
+                           Rate=0.1m,
+                           IsRetention=false,
+                       },
+                       new Tax
+                       {
+                           Name="IVA",
+                           Rate=0.106667m,
+                           IsRetention=true,
+                       }
+                   }
+
+                };
+                product = facturama.Products.Create(product);
+```
+
 ## Lugar de Expedición
 
 ## CFDI 3.3
