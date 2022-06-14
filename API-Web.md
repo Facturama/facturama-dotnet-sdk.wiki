@@ -10,10 +10,11 @@
                     EmailOp2 = "ejemplo3@ejemplo.com.mx",
                     Rfc = "CACX7605101P8",
                     Name = "XOCHILT CASAS CHAVEZ",
-                    TaxResidence = "10740",
+                    TaxResidence = null,
                     NumRegIdTrib = null,
-                    // FiscalRegime="605",
-                    CfdiUse = "P01",
+                    FiscalRegime="605",
+                    TaxZipCode = "10740",
+                    CfdiUse = "G03",
                     Address = new Address
                     {
                         Street = "Calle de pruebas",
