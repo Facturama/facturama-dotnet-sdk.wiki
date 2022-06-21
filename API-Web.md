@@ -148,12 +148,65 @@ var cfdi = new Cfdi
 };
 var cfdiCreated = facturama.Cfdis.Create(cfdi);
 ```
+## Complemento de Pago 1.0
 
-### Tipo Egreso
-### Tipo Traslado
-### Tipo Recepción de pagos
-### Tipo Nómina
-### Tipo Retenciones e Información de pagos
+```cs
+            Cfdi cfdi = new Cfdi
+            {
+            
+            cfdi.NameId = "14";
+
+            Receiver receiver = new Receiver
+            {
+                CfdiUse = "P01",
+                Name = "URE180429TM6",
+                Rfc = "URE180429TM6"
+            };
+            cfdi.Receiver = receiver;
+
+            cfdi.ExpeditionPlace = "78140"            
+            cfdi.Date = null; // Puedes especificar una fecha por ejemplo:  DateTime.Now
+            cfdi.CfdiType = CfdiType.Pago;
+
+            // Complemento de pago ---
+            Complement complement = new Complement();
+
+            // Pueden representarse más de un pago en un solo CFDI
+            List<Facturama.Models.Complements.Payment> lstPagos = new List<Facturama.Models.Complements.Payment>();
+            Facturama.Models.Complements.Payment pago = new Facturama.Models.Complements.Payment();
+
+            pago.Date = DateTime.Now.AddHours(-6).ToString("yyyy-MM-dd HH:mm:ss");
+            Facturama.Models.Response.Catalogs.CatalogViewModel paymentForm = facturama.Catalogs.PaymentForms.Where(p => p.Name.Equals("Efectivo")).First();
+            pago.PaymentForm = paymentForm.Value;
+            pago.Currency = "MXN";          
+            pago.Amount = 100.00m;
+            List<Facturama.Models.Complements.RelatedDocument> lstRelatedDocuments = new List<Facturama.Models.Complements.RelatedDocument>();
+            Facturama.Models.Complements.RelatedDocument relatedDocument = new Facturama.Models.Complements.RelatedDocument
+            {
+                Uuid = "27568D31-E579-442F-BA77-798CBF30BD7D", 
+                Serie = "A",//cfdiInicial.Serie, // "EA"
+                Folio = "34853",
+                Currency = "MXN";,
+                PaymentMethod = "PUE", // En el complemento de pago tiene que ser PUE
+                PartialityNumber = 1,
+                PreviousBalanceAmount = 100.00m,
+                AmountPaid = 100.00m,
+            };
+            lstRelatedDocuments.Add(relatedDocument);
+
+            pago.RelatedDocuments = lstRelatedDocuments;
+
+            lstPagos.Add(pago);
+
+            complement.Payments = lstPagos;
+
+            cfdi.Complement = complement;
+
+        };
+        var cfdiCreated = facturama.Cfdis.Create(cfdi);
+        Console.WriteLine($"Se creo exitosamente el CFDI 3.3 con ID: {cfdiCreated.Id} y folío fiscal: {cfdiCreated.Complement.TaxStamp.Uuid}");
+
+```
 
 ## CFDI 4.0
 ### Tipo Ingreso
@@ -208,6 +261,101 @@ var cfdi = new Cfdi
 var cfdiCreated = facturama.Cfdis.Create3(cfdi);
 ```
 
+## Complemento Pago 2.0
+
+```cs
+ Cfdi cfdi = new Cfdi
+ {
+
+            cfdi.NameId = "14"; // "Complemento de pago"
+            cfdi.ExpeditionPlace = "78140";
+            cfdi.Date = null; // Puedes especificar una fecha por ejemplo:  DateTime.Now
+            cfdi.CfdiType = CfdiType.Pago; //"P" Pago
+          
+
+            Receiver receiver = new Receiver
+            {
+                Rfc = "URE180429TM6",
+                Name = "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+                CfdiUse = "CP01",
+                FiscalRegime = "601",
+                TaxZipCode = "65000",
+            };
+            cfdi.Receiver = receiver;
+
+
+            // Complemento de pago ---
+            Complement complement = new Complement();
+            // Pueden representarse más de un pago en un solo CFDI
+            List<Facturama.Models.Complements.Payment> lstPagos = new List<Facturama.Models.Complements.Payment>();
+            Facturama.Models.Complements.Payment pago = new Facturama.Models.Complements.Payment();
+
+            // Fecha y hora en que se registró el pago en el formato: "yyyy-MM-ddTHH:mm:ss" 
+            // (la fecha del pago debe ser menor que la fecha en que se emite el CFDI)
+            // Para este ejemplo, se considera que  el pago se realizó hace una hora   
+            pago.Date = DateTime.Now.AddHours(-6).ToString("yyyy-MM-dd HH:mm:ss");
+
+
+            // Forma de pago (Efectivo, Tarjeta, etc)
+            Facturama.Models.Response.Catalogs.CatalogViewModel paymentForm = facturama.Catalogs.PaymentForms.Where(p => p.Name.Equals("Efectivo")).First();
+            pago.PaymentForm = paymentForm.Value;
+
+            // Selección de la moneda del catálogo
+            // La Moneda, puede ser diferente a la del documento inicial
+            // (En el caso de que sea diferente, se debe colocar el tipo de cambio)
+            List<CurrencyCatalog> lstCurrencies = facturama.Catalogs.Currencies.ToList();
+            CurrencyCatalog currency = lstCurrencies.Where(p => p.Value.Equals("MXN")).First();
+            pago.Currency = currency.Value;
+
+            // Monto del pago
+            // Este monto se puede distribuir entre los documentos relacionados al pago            
+            pago.Amount = 116.00m;
+
+            // Documentos relacionados con el pago
+            // En este ejemplo, los datos se obtiene el cfdiInicial, pero puedes colocar solo los datos
+            // aun sin tener el "Objeto" del cfdi Inicial, ya que los valores son del tipo "String"
+            List<Facturama.Models.Complements.RelatedDocument> lstRelatedDocuments = new List<Facturama.Models.Complements.RelatedDocument>();
+            List<Facturama.Models.Complements.Tax> lsttax = new List<Facturama.Models.Complements.Tax>();
+            Facturama.Models.Complements.RelatedDocument relatedDocument = new Facturama.Models.Complements.RelatedDocument
+            {
+                Uuid = cfdiInicial.Complement.TaxStamp.Uuid, // "27568D31-E579-442F-BA77-798CBF30BD7D"
+                Serie = "A",//cfdiInicial.Serie, // "EA"
+                Folio = cfdiInicial.Folio, // 
+                Currency = currency.Value,
+                PaymentMethod = "PUE", // En el complemento de pago tiene que ser PUE
+                PartialityNumber = 1,
+                PreviousBalanceAmount = 116.00m,
+                AmountPaid = 116.00m,
+                TaxObject = "02",
+            };
+            
+            Facturama.Models.Complements.Tax tax = new Facturama.Models.Complements.Tax
+            {
+                Total = 16.00m,
+                Name  = "IVA",
+                Base = 100.00m,
+                Rate= 0.16m,
+                IsRetention= false
+            };
+
+            lsttax.Add(tax);
+            relatedDocument.Taxes = lsttax;
+
+            lstRelatedDocuments.Add(relatedDocument);
+
+            pago.RelatedDocuments = lstRelatedDocuments;
+
+            lstPagos.Add(pago);
+           
+            complement.Payments = lstPagos;
+
+            cfdi.Complement = complement;
+        };
+
+        var cfdiCreated = facturama.Cfdis.Create(cfdi);
+        Console.WriteLine($"Se creo complemento de pago 2.0 con ID: {cfdiCreated.Id} y folío fiscal: {cfdiCreated.Complement.TaxStamp.Uuid}");
+
+```
 
 ## Cancelar CFDI
 
