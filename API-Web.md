@@ -75,6 +75,28 @@ Product product = new Product()
 
 ## Lugar de Expedición
 
+``` cs
+var branchoffice = new BranchOffice
+            {
+                Name="Nueva Sucursal",
+                Description="Descripcion de la sucursal",
+                Address = new Address
+                {
+                    Street = "Av. del Sauce",
+                    ExteriorNumber = "120",
+                    InteriorNumber = "",
+                    Neighborhood = "Las Flores",
+                    ZipCode = "78116",
+                    Locality = "",
+                    Municipality = "San Luis Potosi",
+                    State = "San Luis Potosi",
+                    Country = "México"
+                }
+
+            };
+            branchoffice= facturama.BranchOffices.Create(branchoffice);
+```
+
 ## CFDI 3.3
 ### Tipo Ingreso
 
