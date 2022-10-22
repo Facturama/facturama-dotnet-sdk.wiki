@@ -1,6 +1,8 @@
 # Operaciones Generales del CFDI
 
 ## Clientes
+
+### Nuevo Cliente
 ```cs
  var cliente = facturama.Clients.Create(new Client
                 {
@@ -30,6 +32,37 @@
 
                 });
 ```
+### Listar Clientes
+
+Solo devuelve los 100 primeros registros.
+
+#### Metodo List()
+
+```cs
+var clientes = facturama.clients.List();
+var totalClients = clientes.Count;
+Console.WriteLine(totalClients);
+
+```
+
+#### Metodo List2("Parametros")
+
+```cs
+var start = 0;
+var lenght = 100;
+var search = "XAXX010101000";
+
+var clientes = facturama.Clients.List2("start=100&length=100");
+
+```
+
+### Eliminar CLientes
+
+### Editar CLientes
+
+### Obtener clientes filtrados por RFC
+
+### CLientes filtrados por ID
 
 
 ## Productos
