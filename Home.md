@@ -15,15 +15,17 @@
 >
 >Productivo / Facturas reales: https://api.facturama.mx/
 >
->1. Que tu usuario de Sandbox sea diferente del de Producción emplea diferentes usuarios y contraseñas para los distintos ambientes esto te evitará >confusiones respecto al ambiente con el que estas trabajando.
+>1. Que tu usuario de Sandbox sea diferente del de Producción emplea diferentes usuarios y contraseñas para los distintos ambientes esto te evitará confusiones respecto al ambiente con el que estás trabajando.
 >
->2. Que los datos empleados para hacer las pruebas sean un poco diferentes o completamente diferentes a los reales de tu negocio En el ambiente Sandbox >no coloques los datos precisos de tu empresa o negocio esto te evitará confusiones respecto al ambiente con el que estas trabajando, y te permitirá >identificar un comprobante de pruebas con respecto a uno real, con tan solo ver el XML o PDF.
+>2. Que los datos empleados para hacer las pruebas sean un poco diferentes o completamente diferentes a los reales de tu negocio.
+En el ambiente Sandbox no coloques los datos precisos de tu empresa o negocio esto te evitará confusiones respecto al ambiente con el que estás trabajando y te permitirá identificar un comprobante de pruebas con respecto a uno real, con tan solo ver el XML o PDF.
+
 >
 
 
 ## 2-Generar Token de autenticación
 
->Para realizar cualquier llamada a nuestra api deberá generar su token de autentificación basic a partir de su usuario y contraseña
+>Para realizar cualquier llamada a nuestra api deberá generar su token de autentificación basic a partir de su usuario y contraseña.
 >
 ><credenciales>
 >
