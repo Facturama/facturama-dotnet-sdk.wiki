@@ -45,24 +45,38 @@ Console.WriteLine(totalClients);
 
 ```
 
-#### Metodo List2("Parametros")
+#### Metodo List2("Parámetros")
 
 ```cs
 var start = 0;
 var lenght = 100;
 var search = "XAXX010101000";
 
-var clientes = facturama.Clients.List2("start=100&length=100");
+var clientes = facturama.Clients.List2($"start={start}&lenght={lenght}&search={search}");
+
+Console.WriteLine(clientes.Length);
 
 ```
 
 ### Eliminar CLientes
 
+```cs
+var cliente_ID="3PzybenYOxj9bpbpBakv0w2";
+facturama.Clients.Remove(cliente_Id); 
+
+```
+
 ### Editar CLientes
 
-### Obtener clientes filtrados por RFC
+```cs
+var cliente_Id = "3PzybenYOxj9bpbpBakv0w2";
+var cliente = facturama.Clients.Retrieve(cliente_Id); 
 
-### CLientes filtrados por ID
+cliente.Rfc = "IAÑL750210963";
+
+facturama.Clients.Update(cliente, cliente.Id);      // Actualizar datos
+cliente = facturama.Clients.Retrieve(cliente.Id);
+```
 
 
 ## Productos
@@ -416,5 +430,5 @@ facturama.Cfdis.List(rfc: "ESO1202108R2");
 ## Enviar CFDI por Email
 Envia tu CFDI por Email
 ```.cs
-facturama.Cfdis.SendByMail(cfdiCreated.Id, "diego@facturama.com.mx")
+facturama.Cfdis.SendByMail(cfdiCreated.Id, "soporte-api@facturama.com.mx")
 ```
