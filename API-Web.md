@@ -10,12 +10,12 @@
                     Email = "ejemplo@ejemplo.com.mx",
                     EmailOp1 = "ejemplo2@ejemplo.com.mx",
                     EmailOp2 = "ejemplo3@ejemplo.com.mx",
-                    Rfc = "CACX7605101P8",
-                    Name = "XOCHILT CASAS CHAVEZ",
-                    TaxResidence = null,
-                    NumRegIdTrib = null,
-                    FiscalRegime="605",
-                    TaxZipCode = "10740",
+                    Rfc = "URE180429TM6",
+                    Name = "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+                    TaxResidence = "86991",
+                    NumRegIdTrib = "131494-1055",
+                    FiscalRegime="601",
+                    TaxZipCode = "86991",
                     CfdiUse = "G03",
                     Address = new Address
                     {
@@ -23,10 +23,10 @@
                         ExteriorNumber = "123",
                         InteriorNumber = "B",
                         Neighborhood = "Santa Teresa",
-                        ZipCode = "10740",
-                        Locality = "Ciudad de México",
-                        Municipality = "La Magdalena Contreras",
-                        State = "Distrito Federal",
+                        ZipCode = "86991",
+                        Locality = "NUEVO LEON",
+                        Municipality = "ANAHUAC",
+                        State = "NUEVO LEON",
                         Country = "Mex",
                     }
 
@@ -144,123 +144,13 @@ var branchoffice = new BranchOffice
             branchoffice= facturama.BranchOffices.Create(branchoffice);
 ```
 
-## CFDI 3.3
-### Tipo Ingreso
-
-## CFDI 3.3
-
-```cs
-var cfdi = new Cfdi
-{
-    Serie = "R",
-    Currency = "MXN",
-    ExpeditionPlace = "78116",
-    PaymentConditions = "CREDITO A SIETE DIAS",
-    CfdiType = CfdiType.Ingreso,
-    PaymentForm = "03",
-    PaymentMethod = "PUE",
-    Receiver = new Receiver
-    {
-        Rfc = "RSS2202108U5",
-        Name = "RADIAL SOFTWARE SOLUTIONS",
-        CfdiUse = "P01"
-    },
-    Items = new List<Item>
-    {
-        new Item
-        {
-            ProductCode = "10101504",
-            IdentificationNumber = "EDL",
-            Description = "Estudios de viabilidad",
-            Unit = "NO APLICA",
-            UnitCode = "MTS",
-            UnitPrice = 50.00m,
-            Quantity = 2.00m,
-            Subtotal = 100.00m,
-            Taxes = new List<Tax>
-            {
-                new Tax
-                {
-
-                    Total = 16.00m,
-                    Name = "IVA",
-                    Base = 100.00m,
-                    Rate = 0.160000m,
-                    IsRetention = false
-                }
-            },
-            Total = 116.0m
-        }
-    }
-};
-var cfdiCreated = facturama.Cfdis.Create(cfdi);
-```
-## Complemento de Pago 1.0
-
-```cs
-            Cfdi cfdi = new Cfdi
-            {
-            
-            cfdi.NameId = "14";
-
-            Receiver receiver = new Receiver
-            {
-                CfdiUse = "P01",
-                Name = "URE180429TM6",
-                Rfc = "URE180429TM6"
-            };
-            cfdi.Receiver = receiver;
-
-            cfdi.ExpeditionPlace = "78140"            
-            cfdi.Date = null; // Puedes especificar una fecha por ejemplo:  DateTime.Now
-            cfdi.CfdiType = CfdiType.Pago;
-
-            // Complemento de pago ---
-            Complement complement = new Complement();
-
-            // Pueden representarse más de un pago en un solo CFDI
-            List<Facturama.Models.Complements.Payment> lstPagos = new List<Facturama.Models.Complements.Payment>();
-            Facturama.Models.Complements.Payment pago = new Facturama.Models.Complements.Payment();
-
-            pago.Date = DateTime.Now.AddHours(-6).ToString("yyyy-MM-dd HH:mm:ss");
-            Facturama.Models.Response.Catalogs.CatalogViewModel paymentForm = facturama.Catalogs.PaymentForms.Where(p => p.Name.Equals("Efectivo")).First();
-            pago.PaymentForm = paymentForm.Value;
-            pago.Currency = "MXN";          
-            pago.Amount = 100.00m;
-            List<Facturama.Models.Complements.RelatedDocument> lstRelatedDocuments = new List<Facturama.Models.Complements.RelatedDocument>();
-            Facturama.Models.Complements.RelatedDocument relatedDocument = new Facturama.Models.Complements.RelatedDocument
-            {
-                Uuid = "27568D31-E579-442F-BA77-798CBF30BD7D", 
-                Serie = "A",//cfdiInicial.Serie, // "EA"
-                Folio = "34853",
-                Currency = "MXN";,
-                PaymentMethod = "PUE", // En el complemento de pago tiene que ser PUE
-                PartialityNumber = 1,
-                PreviousBalanceAmount = 100.00m,
-                AmountPaid = 100.00m,
-            };
-            lstRelatedDocuments.Add(relatedDocument);
-
-            pago.RelatedDocuments = lstRelatedDocuments;
-
-            lstPagos.Add(pago);
-
-            complement.Payments = lstPagos;
-
-            cfdi.Complement = complement;
-
-        };
-        var cfdiCreated = facturama.Cfdis.Create(cfdi);
-        Console.WriteLine($"Se creo exitosamente el CFDI 3.3 con ID: {cfdiCreated.Id} y folío fiscal: {cfdiCreated.Complement.TaxStamp.Uuid}");
-
-```
-
 ## CFDI 4.0
 ### Tipo Ingreso
 
 ```cs
 var cfdi = new Cfdi
 {
+    NameId: "1",
     Serie = "R",
     Currency = "MXN",
     ExpeditionPlace = "78116",
@@ -268,13 +158,16 @@ var cfdi = new Cfdi
     CfdiType = CfdiType.Ingreso,
     PaymentForm = "03",
     PaymentMethod = "PUE",
+    PaymentConditions: "CREDITO A SIETE DIAS",
+    Observations: "Elemento Observaciones solo visible en PDF",
+    Exportation: "01",
     Receiver = new Receiver
     {
-        Rfc = "EKU9003173C9",
-        Name = "ESCUELA KEMPER URGATE",
-        CfdiUse = "P01",
+        Rfc = "URE180429TM6",
+        Name = "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+        CfdiUse = "G03",
         FiscalRegime="603",
-        TaxZipCode="26015"
+        TaxZipCode="86991"
     },
     Items = new List<Item>
     {
